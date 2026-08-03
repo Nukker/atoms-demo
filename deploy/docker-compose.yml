@@ -1,0 +1,30 @@
+# Optional one-command deploy: `docker compose -f deploy/docker-compose.yml up -d`
+# Run from the repo root. Provide backend/.env with your ANTHROPIC_AUTH_TOKEN.
+services:
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    env_file:
+      - ../backend/.env
+    volumes:
+      # Persist the SQLite database across container restarts.
+      - atoms-data:/data
+    environment:
+      - DATABASE_PATH=/data/atoms.db
+    expose:
+      - "8000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  atoms-data:

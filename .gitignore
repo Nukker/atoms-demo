@@ -3,6 +3,11 @@
 *.env
 !.env.example
 
+# SSH keys / certs
+*.pem
+*.key
+macbook.pem
+
 # Python
 __pycache__/
 *.py[cod]
